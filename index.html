@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación de Rasgos del Espectro</title>
+    <script src="https://cdn.jsdelivr.net/npm/tau-prolog@0.3.2/modules/core.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="cerebro.ico">
+</head>
+<body>
+
+    <main class="container">
+        
+        <section id="pantalla-inicio" class="card fade-in">
+            
+            <div class="badge-prolog">Prolog</div>
+
+            
+            <div class="hero-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+                    <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+                    <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4 4.5 4.5 0 0 1-3-4"/>
+                </svg>
+            </div>
+
+            <h1>Evaluación de Rasgos</h1>
+            <p>Descubre tu nivel de coincidencia con los rasgos del espectro neurodivergente a través de este cuestionario interactivo.</p>
+            
+            
+            <div class="tooltip-container">
+                <button class="tooltip-btn" type="button">
+                    <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" class="icon-sm">
+                        <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+                    </svg>
+                    Aviso Médico Importante
+                </button>
+            
+                <div class="tooltip-content">
+                    <div class="tooltip-body">
+                        <div class="tooltip-header">
+                            <div class="tooltip-icon-bg">
+                                <svg viewBox="0 0 20 20" fill="currentColor" class="icon-sm text-indigo">
+                                    <path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" fill-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <h3>Aviso de Responsabilidad</h3>
+                        </div>
+                        <div class="tooltip-text">
+                            <p>Este sistema experto es estrictamente educativo e informativo. Los resultados obtenidos no constituyen un diagnóstico, ni sustituyen la evaluación o el tratamiento proporcionado por un profesional de la salud cualificado.</p>
+                        </div>
+                        <div class="tooltip-arrow"></div>
+                    </div>
+                </div>
+            </div>
+
+           
+            <button class="btn-primary" id="btn-iniciar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Comenzar Test
+            </button>
+
+            
+            <p class="estimated-time" id="texto-tiempo"> Toma aproximadamente 2 minutos</p>
+
+            
+            <div id="loader-container" style="display: none; justify-content: center; margin-top: 20px;">
+                <div aria-label="Orange and tan hamster running in a metal wheel" role="img" class="wheel-and-hamster">
+                    <div class="wheel"></div>
+                    <div class="hamster">
+                        <div class="hamster__body">
+                            <div class="hamster__head"><div class="hamster__ear"></div><div class="hamster__eye"></div><div class="hamster__nose"></div></div>
+                            <div class="hamster__limb hamster__limb--fr"></div><div class="hamster__limb hamster__limb--fl"></div>
+                            <div class="hamster__limb hamster__limb--br"></div><div class="hamster__limb hamster__limb--bl"></div>
+                            <div class="hamster__tail"></div>
+                        </div>
+                    </div>
+                    <div class="spoke"></div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="pantalla-quiz" class="card" style="display:none;">
+            <div class="progress-track"><div class="progress-fill" id="progress-bar"></div></div>
+            <p id="progreso-texto" class="progress-text"></p>
+            <p id="texto-pregunta" class="question">Cargando pregunta...</p>
+            <div class="article-feedback-container">
+                <div class="article-feedback-wrapper">
+                    <input class="input" id="yes" value="s" name="respuesta" type="radio" />
+                    <label class="article-feedback" for="yes"> Sí, me ocurre </label>
+                    <input class="input" id="no" value="n" name="respuesta" type="radio" />
+                    <label class="article-feedback" for="no"> No, para nada </label>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="pantalla-resultado" class="card" style="display:none;">
+            <h2>Tus Resultados</h2>
+            <div class="chart-container">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" id="chart-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage" id="chart-percentage">0%</text>
+                </svg>
+            </div>
+            <div id="interpretacion" class="resultado-box"></div>
+            <div id="contenedor-botones-finales" class="action-buttons">
+                <button class="btn-secondary" id="btn-reiniciar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                    Repetir Test
+                </button>
+                <button class="btn-primary" id="btn-share">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    Compartir Resultados
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <p>Desarrollado por:<br><strong>Damaris Avila Pacheco</strong> & <strong>José Emmanuel Ramírez Olivares</strong></p>
+        </footer>
+    </main>
+
+   
+    <div id="toast" class="toast">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span>¡Resultados copiados al portapapeles!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
